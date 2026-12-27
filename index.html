@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe Studio — Login &amp; Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTH VIEW -->
+  <main id="auth-view" class="auth-wrapper">
+    <section class="auth-card" aria-label="Authentication">
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-login" class="auth-tab active" role="tab" aria-selected="true" type="button">Sign In</button>
+        <button id="tab-register" class="auth-tab" role="tab" aria-selected="false" type="button">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-header">
+          <h2>Welcome back</h2>
+        </div>
+
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" type="email" placeholder="player@example.com" autocomplete="email" required />
+          <span class="field-error" id="login-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" placeholder="Minimum 6 characters" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-error" id="login-password-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input id="remember-me" type="checkbox" checked />
+            <span>Remember session</span>
+          </label>
+          <button type="button" id="demo-fill-btn" class="text-btn">Use Demo Account</button>
+        </div>
+
+        <div id="login-form-error" class="form-banner-error hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <div class="form-header">
+          <h2>Create your player profile</h2>
+          <p>All fields are validated before creating your account.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-name">Player Name</label>
+          <input id="reg-name" type="text" placeholder="e.g. Alex Mercer" minlength="2" maxlength="24" required />
+          <span class="field-error" id="reg-name-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" placeholder="alex@example.com" autocomplete="email" required />
+          <span class="field-error" id="reg-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="password-wrap">
+            <input id="reg-password" type="password" placeholder="At least 6 characters, 1 number" autocomplete="new-password" required />
+            <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-error" id="reg-password-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <input id="reg-confirm" type="password" placeholder="Re-enter password" autocomplete="new-password" required />
+          <span class="field-error" id="reg-confirm-error"></span>
+        </div>
+
+        <div id="register-form-error" class="form-banner-error hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">Create Account &amp; Enter</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="dashboard-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-badge compact">
+          <span class="brand-icon" aria-hidden="true">✕ ○</span>
+          <span>Tic Tac Toe</span>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation">✕</button>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard Navigation">
+        <button class="nav-item active" data-section="play" type="button">
+          <span class="nav-dot"></span>Play Arena
+        </button>
+        <button class="nav-item" data-section="history" type="button">
+          <span class="nav-dot"></span>Match History
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar">P</div>
+          <div class="user-meta">
+            <strong id="user-display-name">Player</strong>
+            <span id="user-display-email">player@example.com</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-full" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div>
+            <h1 id="page-title">Play Arena</h1>
+            <p id="page-subtitle"></p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="quick-play-btn" class="btn btn-primary" type="button">+ New Match</button>
+        </div>
+      </header>
+
+      <!-- SECTION: PLAY ARENA -->
+      <section id="section-play" class="content-section">
+        <div class="arena-layout">
+          <div class="panel controls-panel">
+            <div class="panel-header">
+              <h2>Match Setup</h2>
+              <span class="badge" id="mode-badge">vs AI</span>
+            </div>
+
+            <div class="form-group">
+              <label for="game-mode-select">Opponent Mode</label>
+              <select id="game-mode-select">
+                <option value="ai">Single Player vs AI</option>
+                <option value="pvp">2-Player Local (Pass &amp; Play)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="difficulty-group">
+              <label for="ai-difficulty-select">AI Difficulty</label>
+              <select id="ai-difficulty-select">
+                <option value="easy">Easy (Random)</option>
+                <option value="medium" selected>Smart (Tactical)</option>
+                <option value="hard">Unbeatable (Minimax)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="player-o-group">
+              <label for="player-o-name">Player O Name</label>
+              <input id="player-o-name" type="text" value="Guest Player" maxlength="20" />
+            </div>
+
+            <div class="scoreboard-mini">
+              <div class="score-box x">
+                <span id="label-x">You (X)</span>
+                <strong id="session-x">0</strong>
+              </div>
+              <div class="score-box draw">
+                <span>Draws</span>
+                <strong id="session-d">0</strong>
+              </div>
+              <div class="score-box o">
+                <span id="label-o">AI (O)</span>
+                <strong id="session-o">0</strong>
+              </div>
+            </div>
+
+            <div class="arena-buttons">
+              <button id="reset-round-btn" class="btn btn-primary btn-full" type="button">New Round</button>
+              <button id="reset-session-btn" class="btn btn-ghost btn-full" type="button">Reset Session Scores</button>
+            </div>
+          </div>
+
+          <div class="panel board-panel">
+            <div class="turn-banner" id="turn-banner" aria-live="polite">
+              Player X's Turn
+            </div>
+
+            <div class="board-grid" id="board-grid" role="grid" aria-label="Tic Tac Toe 3 by 3 board">
+              <button class="cell" data-index="0" aria-label="Row 1 Column 1" type="button"></button>
+              <button class="cell" data-index="1" aria-label="Row 1 Column 2" type="button"></button>
+              <button class="cell" data-index="2" aria-label="Row 1 Column 3" type="button"></button>
+              <button class="cell" data-index="3" aria-label="Row 2 Column 1" type="button"></button>
+              <button class="cell" data-index="4" aria-label="Row 2 Column 2" type="button"></button>
+              <button class="cell" data-index="5" aria-label="Row 2 Column 3" type="button"></button>
+              <button class="cell" data-index="6" aria-label="Row 3 Column 1" type="button"></button>
+              <button class="cell" data-index="7" aria-label="Row 3 Column 2" type="button"></button>
+              <button class="cell" data-index="8" aria-label="Row 3 Column 3" type="button"></button>
+            </div>
+
+            <div class="board-footer">
+              <span id="move-counter">Moves: 0 / 9</span>
+              <span id="game-status-note">Click any empty square to place your mark.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MATCH HISTORY -->
+      <section id="section-history" class="content-section hidden">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Complete Match History</h2>
+              <p class="panel-sub">Persisted locally for your account.</p>
+            </div>
+            <button id="clear-history-btn" class="btn btn-danger-outline" type="button">Clear History</button>
+          </div>
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Mode</th>
+                  <th>Opponent</th>
+                  <th>Result</th>
+                  <th>Moves</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <tr>
+                  <td colspan="5" class="empty-cell">No matches recorded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

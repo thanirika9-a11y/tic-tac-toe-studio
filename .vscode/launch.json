@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Tic Tac Toe (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Tic Tac Toe Server"
+    },
+    {
+      "name": "Launch Tic Tac Toe (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Tic Tac Toe Server"
+    }
+  ]
+}
